@@ -40,7 +40,7 @@ test('buildWhatsAppUrl includes business name and specific service details', () 
     categoryName: 'Camel Safari',
     subCategory: 'Sunset Safari',
   });
-  assert.ok(url.startsWith('https://wa.me/919829045612?text='));
+  assert.ok(url.startsWith('https://wa.me/916367931284?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.match(decoded, /Solanki Tours and Travels/);
   assert.match(decoded, /Golden Sunset Camel Safari/);
@@ -48,7 +48,7 @@ test('buildWhatsAppUrl includes business name and specific service details', () 
 });
 
 test('buildPhoneUrl strips formatting and outputs valid tel URI', () => {
-  assert.equal(buildPhoneUrl('+91 98290 45612'), 'tel:+919829045612');
+  assert.equal(buildPhoneUrl('+91 63679 31284'), 'tel:+916367931284');
 });
 
 test('filterServices narrows by category, sub-category, and search query', () => {
