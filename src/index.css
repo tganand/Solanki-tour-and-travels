@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-sand-canvas: #F7F4EE;
+  --color-sand-surface: #FDFBF7;
+  --color-sand-recessed: #EFE9DF;
+  --color-sand-border: #E5DDD0;
+  --color-ink-primary: #1E1A16;
+  --color-ink-secondary: #5C5247;
+  --color-ink-muted: #7C7165;
+  --color-gold-accent: #A56A14;
+  --color-gold-accent-hover: #8A560E;
+  --color-gold-soft: #F3E7D1;
+  --color-whatsapp: #15803D;
+  --color-whatsapp-hover: #166534;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-sand-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-gold-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft UI tactile elevation tokens tailored to warm Jaisalmer sandstone */
+.soft-card {
+  background-color: #FDFBF7;
+  box-shadow:
+    0 14px 32px -12px rgba(64, 48, 28, 0.08),
+    0 3px 10px -3px rgba(64, 48, 28, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.soft-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.soft-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 44px -14px rgba(64, 48, 28, 0.13),
+    0 6px 14px -4px rgba(64, 48, 28, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+.soft-inset {
+  background-color: #EFE9DF;
+  box-shadow:
+    inset 2px 2px 6px rgba(64, 48, 28, 0.07),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.7);
+}
+
+.soft-pill-active {
+  background-color: #FDFBF7;
+  box-shadow:
+    0 6px 16px -4px rgba(64, 48, 28, 0.11),
+    0 1px 3px rgba(64, 48, 28, 0.06);
+}
+
+/* Hide scrollbars cleanly for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

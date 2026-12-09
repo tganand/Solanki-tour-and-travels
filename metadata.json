@@ -1,0 +1,6 @@
+{
+  "name": "Solanki Tours and Travels",
+  "description": "Curated Jaisalmer desert safaris, luxury camps, heritage sightseeing, desert adventures, exotic tours, special events, heritage hotels, and private taxis by Solanki Tours and Travels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
