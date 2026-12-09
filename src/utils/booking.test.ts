@@ -42,7 +42,7 @@ test('buildWhatsAppUrl includes business name and specific service details', () 
   });
   assert.ok(url.startsWith('https://wa.me/916367931284?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
-  assert.match(decoded, /Solanki Tours and Travels/);
+  assert.match(decoded, /Shekhawat Tours and Travels/);
   assert.match(decoded, /Golden Sunset Camel Safari/);
   assert.match(decoded, /Camel Safari/);
 });

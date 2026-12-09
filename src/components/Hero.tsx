@@ -94,7 +94,7 @@ export function Hero({ ready, onSelectCategory }: HeroProps) {
               transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="mt-4 text-sm sm:text-base text-[#EFE8DC] max-w-2xl leading-relaxed"
             >
-              Solanki Tours and Travels curates camel safaris, lantern-lit desert camps, heritage
+              Shekhawat Tours and Travels curates camel safaris, lantern-lit desert camps, heritage
               sightseeing, 4x4 adventures, exotic Rajasthan circuits, weddings, haveli hotels, and
               private AC taxis — with direct WhatsApp and call booking on every service.
             </motion.p>

@@ -142,7 +142,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             {/* Sticky Footer with Direct WhatsApp & Call Actions */}
             <div className="p-5 sm:px-8 border-t border-[#EFE9DF] bg-[#F7F4EE] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
               <p className="text-xs text-[#6B5F52]">
-                Instant confirmation with Solanki Tours and Travels, Jaisalmer.
+                Instant confirmation with Shekhawat Tours and Travels, Jaisalmer.
               </p>
               <div className="flex items-center gap-2.5">
                 <a

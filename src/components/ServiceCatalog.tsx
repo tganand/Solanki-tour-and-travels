@@ -351,7 +351,7 @@ export function ServiceCatalog({
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#ECE4D8]">
                       <ResilientImage
                         src={service.image}
-                        alt={`${service.title} — ${categoryName} by Solanki Tours and Travels`}
+                        alt={`${service.title} — ${categoryName} by Shekhawat Tours and Travels`}
                         fallbackTitle={service.title}
                         className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.04]"
                       />

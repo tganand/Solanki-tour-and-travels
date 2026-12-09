@@ -20,13 +20,13 @@ const PILLARS = [
   {
     number: '04.',
     title: '24/7 WhatsApp & phone support',
-    copy: 'Delayed train at 5 AM or last-minute fort guide request? One message or phone call reaches a real Solanki team member on the ground in Jaisalmer.',
+    copy: 'Delayed train at 5 AM or last-minute fort guide request? One message or phone call reaches a real Shekhawat team member on the ground in Jaisalmer.',
   },
 ];
 
 export function WhySolanki() {
   return (
-    <section id="why-solanki" className="scroll-mt-20 sm:scroll-mt-24 py-14 sm:py-20">
+    <section id="why-shekhawat" className="scroll-mt-20 sm:scroll-mt-24 py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Editorial Story & 4 Numbered Pillars */}
@@ -38,7 +38,7 @@ export function WhySolanki() {
               Hospitality rooted in the Golden City, not a call center.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#5C5247] leading-relaxed">
-              For over a decade, Solanki Tours and Travels has welcomed solo explorers, families,
+              For over a decade, Shekhawat Tours and Travels has welcomed solo explorers, families,
               and wedding hosts to the Thar Desert with unhurried care and honest local guidance.
             </p>
 

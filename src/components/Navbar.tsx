@@ -7,7 +7,7 @@ import { buildWhatsAppUrl } from '../utils/booking';
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Signature Tours', href: '#signature-tours' },
-  { label: 'Why Solanki', href: '#why-solanki' },
+  { label: 'Why Shekhawat', href: '#why-shekhawat' },
   { label: 'Plan Trip', href: '#plan-trip' },
 ];
 

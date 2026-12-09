@@ -27,7 +27,7 @@ export function OpeningAnimation({ visible, onComplete }: OpeningAnimationProps)
             transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] },
           }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F4EFE5] text-[#1E1A16] overflow-hidden select-none"
-          aria-label="Welcome to Solanki Tours and Travels"
+          aria-label="Welcome to Shekhawat Tours and Travels"
         >
           {/* Ambient warm desert sun glow */}
           <motion.div

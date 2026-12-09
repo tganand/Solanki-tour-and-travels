@@ -127,7 +127,7 @@ export function TripPlannerForm() {
                   <span className="font-semibold text-[#1E1A16]">
                     {selectedCategories.join(', ')}
                   </span>
-                  . Tap below to send it directly to Solanki Tours and Travels on WhatsApp for an
+                  . Tap below to send it directly to Shekhawat Tours and Travels on WhatsApp for an
                   immediate rate card, or call our desk now.
                 </p>
 

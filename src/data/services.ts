@@ -37,13 +37,13 @@ export interface ServiceItem {
 }
 
 export const BUSINESS_INFO = {
-  name: 'Solanki Tours and Travels',
-  shortName: 'Solanki Tours & Travels',
+  name: 'Shekhawat Tours and Travels',
+  shortName: 'Shekhawat Tours & Travels',
   city: 'Jaisalmer, Rajasthan',
   phoneDisplay: '+91 63679 31284',
   phoneRaw: '+916367931284',
   whatsappNumber: '916367931284',
-  email: 'desk@solankitoursjaisalmer.com',
+  email: 'desk@shekhawattoursjaisalmer.com',
   address: 'Near Fort First Gate, Hanuman Circle, Jaisalmer, Rajasthan 345001',
   hours: 'Open Daily · 6:00 AM – 11:00 PM IST',
 } as const;
@@ -484,14 +484,14 @@ export const SERVICES: ServiceItem[] = [
     title: 'Royal Western Rajasthan Circuit',
     tagline: 'Jaisalmer · Jodhpur · Udaipur curated heritage itinerary',
     description:
-      'A seamless multi-day royal road journey crafted by Solanki Tours combining golden dunes, Jodhpur’s Mehrangarh Fort, and Udaipur’s serene palaces with one trusted chauffeur.',
+      'A seamless multi-day royal road journey crafted by Shekhawat Tours combining golden dunes, Jodhpur’s Mehrangarh Fort, and Udaipur’s serene palaces with one trusted chauffeur.',
     duration: '5 – 7 Days',
     bestTime: 'October – March',
     priceFrom: 'Custom Package',
     highlights: [
       'Dedicated AC Innova Crysta / Sedan throughout the circuit',
       'Curated heritage haveli stays & desert camp included',
-      'Single 24/7 Solanki trip coordinator from arrival to departure',
+      'Single 24/7 Shekhawat trip coordinator from arrival to departure',
     ],
     inclusions: ['Private AC transport', 'Curated hotel & camp bookings', 'Local heritage guides', 'Custom pacing'],
     image: IMAGES.hero,
@@ -649,7 +649,7 @@ export const SERVICES: ServiceItem[] = [
     highlights: [
       'Direct sunset views of the illuminated Jaisalmer Fort',
       'Personally verified cleanliness, linen quality & warm staff',
-      'Preferential Solanki partner rates with complimentary pickup',
+      'Preferential Shekhawat partner rates with complimentary pickup',
     ],
     inclusions: ['Heritage AC room', 'Complimentary breakfast', 'Railway/Bus station pickup'],
     image: IMAGES.heritage,
@@ -688,7 +688,7 @@ export const SERVICES: ServiceItem[] = [
     highlights: [
       'Modern rooms with warm sandstone accents and rooftop cafés',
       'Ideal for couples, solo travelers, and remote workcations',
-      'Flexible check-in assistance via Solanki desk',
+      'Flexible check-in assistance via Shekhawat desk',
     ],
     inclusions: ['Deluxe AC room', 'Morning breakfast', 'High-speed Wi-Fi'],
     image: IMAGES.heritage,
@@ -721,7 +721,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Airport & Railway Station Transfers',
     tagline: 'Punctual meet-and-greet AC pickups across Jaisalmer',
     description:
-      'Step off your flight at Jaisalmer Airport (JSA) or Jaisalmer Railway Station straight into a spotless air-conditioned sedan or SUV with a uniformed Solanki chauffeur waiting.',
+      'Step off your flight at Jaisalmer Airport (JSA) or Jaisalmer Railway Station straight into a spotless air-conditioned sedan or SUV with a uniformed Shekhawat chauffeur waiting.',
     duration: '20 – 40 Minutes',
     bestTime: '24/7 Flight & Train Tracked',
     priceFrom: '₹650 / transfer',
@@ -800,7 +800,7 @@ export const TESTIMONIALS = [
     role: 'Family Travelers from Pune',
     service: 'Desert Camp & Sightseeing',
     quote:
-      'We booked our 3-day Jaisalmer stay, Longewala cab, and Khuri desert camp directly on WhatsApp with Solanki Tours. Our driver waited at the station with chilled water, and the sunset dunes were completely peaceful—not a single tourist trap.',
+      'We booked our 3-day Jaisalmer stay, Longewala cab, and Khuri desert camp directly on WhatsApp with Shekhawat Tours. Our driver waited at the station with chilled water, and the sunset dunes were completely peaceful—not a single tourist trap.',
   },
   {
     id: 't2',
@@ -816,6 +816,6 @@ export const TESTIMONIALS = [
     role: 'Destination Wedding Hosts, Mumbai',
     service: 'Special Events & Guest Fleet',
     quote:
-      'Solanki Tours coordinated 14 Innova cabs, two heritage havelis, and a lantern-lit desert welcome dinner for 120 wedding guests without a single delay. Having an honest local family team in Jaisalmer made all the difference.',
+      'Shekhawat Tours coordinated 14 Innova cabs, two heritage havelis, and a lantern-lit desert welcome dinner for 120 wedding guests without a single delay. Having an honest local family team in Jaisalmer made all the difference.',
   },
 ];
