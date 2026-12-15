@@ -13,6 +13,7 @@ export interface TripInquiryInput {
   travelDate: string;
   guests: string;
   categories: string[];
+  selectedItems?: string[];
   notes: string;
 }
 
@@ -53,6 +54,15 @@ export function buildWhatsAppUrl(params: WhatsAppMessageParams = {}): string {
   return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${text}`;
 }
 
+export function toggleTripItem(currentItems: string[], itemTitle: string): string[] {
+  const trimmed = itemTitle.trim();
+  if (!trimmed) return currentItems;
+  if (currentItems.includes(trimmed)) {
+    return currentItems.filter((item) => item !== trimmed);
+  }
+  return [...currentItems, trimmed];
+}
+
 export function getSubCategoriesForCategory(
   services: ServiceItem[],
   categoryId: CategoryId
@@ -89,9 +99,13 @@ export function filterServices(
     if (query.length > 0) {
       const haystack = [
         item.title,
+        item.badgeLabel,
         item.tagline,
         item.subCategory,
         item.description,
+        item.highlightsText,
+        item.location,
+        item.insiderTip,
         ...item.highlights,
       ]
         .join(' ')
@@ -119,8 +133,9 @@ export function validateTripInquiry(input: TripInquiryInput): TripInquiryValidat
     errors.guests = 'Enter between 1 and 100 travelers.';
   }
 
-  if (input.categories.length === 0) {
-    errors.categories = 'Select at least one service category.';
+  const hasSelectedItems = (input.selectedItems?.length ?? 0) > 0;
+  if (input.categories.length === 0 && !hasSelectedItems) {
+    errors.categories = 'Select at least one service category or place.';
   }
 
   if (Object.keys(errors).length > 0) {
@@ -132,7 +147,8 @@ export function validateTripInquiry(input: TripInquiryInput): TripInquiryValidat
     `Phone: ${input.phone.trim()}`,
     `Travelers: ${guestCount}`,
     input.travelDate ? `Preferred Date: ${input.travelDate}` : null,
-    `Interested In: ${input.categories.join(', ')}`,
+    input.categories.length > 0 ? `Divisions: ${input.categories.join(', ')}` : null,
+    hasSelectedItems ? `Places & Experiences: ${input.selectedItems!.join(', ')}` : null,
     input.notes.trim() ? `Notes: ${input.notes.trim()}` : null,
   ].filter(Boolean);
 

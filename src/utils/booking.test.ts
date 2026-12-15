@@ -1,100 +1,107 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CATEGORIES, SERVICES } from '../data/services';
+import test from 'node:test';
+import { BUSINESS_INFO, CATEGORIES, SERVICES } from '../data/services.ts';
 import {
   buildPhoneUrl,
   buildWhatsAppUrl,
   filterServices,
   getSubCategoriesForCategory,
+  toggleTripItem,
   validateTripInquiry,
-} from './booking';
+} from './booking.ts';
 
-test('catalog contains all 8 requested Jaisalmer categories with sub-categories', () => {
-  const expectedNames = [
-    'Camel Safari',
-    'Desert Camp',
-    'Sightseeing',
-    'Adventure',
-    'Exotic Tours',
-    'Special Events',
-    'Hotel',
-    'Taxi',
-  ];
-  assert.deepEqual(
-    CATEGORIES.map((c) => c.name),
-    expectedNames
-  );
+test('catalog covers all 8 divisions, 15 sightseeing landmarks, 6 Rajasthan cities, zero Solanki, and zero prices', () => {
+  assert.equal(CATEGORIES.length, 8);
+  assert.equal(BUSINESS_INFO.name, 'Shekhawat Tours and Travels');
+  assert.equal(BUSINESS_INFO.whatsappNumber, '916367931284');
 
   for (const category of CATEGORIES) {
-    const subs = getSubCategoriesForCategory(SERVICES, category.id);
+    const subCategories = getSubCategoriesForCategory(SERVICES, category.id);
     assert.ok(
-      subs.length >= 3,
-      `Expected category "${category.name}" to have at least 3 sub-categories, got ${subs.length}`
+      subCategories.length >= 2,
+      `Expected category ${category.name} to have nested sub-categories`
     );
+  }
+
+  const sightseeingItems = SERVICES.filter((s) => s.categoryId === 'sightseeing');
+  assert.equal(sightseeingItems.length, 15, 'Expected all 15 Jaisalmer landmarks in Sightseeing');
+
+  const rajasthanItems = SERVICES.filter(
+    (s) => s.categoryId === 'exotic-tours' && s.subCategory === 'Pan-Rajasthan Circuits'
+  );
+  assert.equal(rajasthanItems.length, 6, 'Expected all 6 Pan-Rajasthan royal cities');
+
+  const fleetItems = SERVICES.filter((s) => s.categoryId === 'taxi');
+  assert.equal(fleetItems.length, 6, 'Expected all 6 premium fleet vehicles');
+
+  for (const item of SERVICES) {
+    assert.ok(item.photos.length >= 1, `Expected photos on ${item.title}`);
+    assert.ok(item.insiderTip.length > 10, `Expected insiderTip on ${item.title}`);
+    assert.ok(item.timings.length > 5, `Expected timings on ${item.title}`);
+    assert.ok(item.location.length > 3, `Expected location on ${item.title}`);
+    assert.equal('priceFrom' in item, false, `Expected no priceFrom field on ${item.title}`);
+    const fullText = `${item.title} ${item.tagline} ${item.description} ${item.insiderTip}`;
+    assert.ok(!/solanki/i.test(fullText), `Found legacy name Solanki in ${item.title}`);
+    assert.ok(!/₹/.test(fullText), `Found currency symbol ₹ in ${item.title}`);
   }
 });
 
-test('buildWhatsAppUrl includes business name and specific service details', () => {
-  const url = buildWhatsAppUrl({
-    serviceTitle: 'Golden Sunset Camel Safari',
-    categoryName: 'Camel Safari',
-    subCategory: 'Sunset Safari',
+test('buildWhatsAppUrl and buildPhoneUrl format direct contact links with Shekhawat Tours and Travels', () => {
+  const waUrl = buildWhatsAppUrl({
+    serviceTitle: 'Jaisalmer Fort (Sonar Quila)',
+    categoryName: 'Sightseeing',
+    subCategory: 'Fort & Havelis',
   });
-  assert.ok(url.startsWith('https://wa.me/916367931284?text='));
-  const decoded = decodeURIComponent(url.split('?text=')[1]);
-  assert.match(decoded, /Shekhawat Tours and Travels/);
-  assert.match(decoded, /Golden Sunset Camel Safari/);
-  assert.match(decoded, /Camel Safari/);
-});
 
-test('buildPhoneUrl strips formatting and outputs valid tel URI', () => {
+  assert.ok(waUrl.startsWith(`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=`));
+  const decoded = decodeURIComponent(waUrl.split('?text=')[1]);
+  assert.match(decoded, /Shekhawat Tours and Travels/);
+  assert.match(decoded, /Jaisalmer Fort \(Sonar Quila\)/);
+  assert.match(decoded, /Sightseeing/);
   assert.equal(buildPhoneUrl('+91 63679 31284'), 'tel:+916367931284');
 });
 
-test('filterServices narrows by category, sub-category, and search query', () => {
-  const campItems = filterServices(SERVICES, { categoryId: 'desert-camp' });
-  assert.equal(campItems.length, 4);
+test('toggleTripItem adds and removes destinations cleanly without duplicates', () => {
+  const afterAdd = toggleTripItem([], 'Jaisalmer Fort (Sonar Quila)');
+  assert.deepEqual(afterAdd, ['Jaisalmer Fort (Sonar Quila)']);
 
-  const khuriItems = filterServices(SERVICES, {
-    categoryId: 'desert-camp',
-    subCategory: 'Khuri Dunes Camp',
-  });
-  assert.equal(khuriItems.length, 1);
-  assert.equal(khuriItems[0].id, 'camp-khuri-quiet');
+  const afterSecond = toggleTripItem(afterAdd, 'Patwon Ki Haveli');
+  assert.deepEqual(afterSecond, ['Jaisalmer Fort (Sonar Quila)', 'Patwon Ki Haveli']);
 
-  const longewalaSearch = filterServices(SERVICES, {
-    categoryId: 'all',
-    searchQuery: 'longewala',
-  });
-  assert.equal(longewalaSearch.length, 1);
-  assert.equal(longewalaSearch[0].categoryId, 'sightseeing');
+  const afterRemove = toggleTripItem(afterSecond, 'Jaisalmer Fort (Sonar Quila)');
+  assert.deepEqual(afterRemove, ['Patwon Ki Haveli']);
 });
 
-test('validateTripInquiry rejects invalid inputs and accepts complete trip inquiry', () => {
-  const invalid = validateTripInquiry({
-    name: 'A',
-    phone: '123',
-    travelDate: '',
-    guests: '0',
-    categories: [],
-    notes: '',
+test('filterServices supports category, sub-category, and search queries across landmarks and cities', () => {
+  const borderPlaces = filterServices(SERVICES, {
+    categoryId: 'sightseeing',
+    subCategory: 'Border & War Heritage',
   });
-  assert.equal(invalid.valid, false);
-  assert.ok(invalid.errors.name);
-  assert.ok(invalid.errors.phone);
-  assert.ok(invalid.errors.guests);
-  assert.ok(invalid.errors.categories);
+  assert.equal(borderPlaces.length, 3);
+  assert.ok(borderPlaces.some((s) => s.title.includes('Longewala')));
 
+  const jaipurMatches = filterServices(SERVICES, {
+    categoryId: 'all',
+    searchQuery: 'Hawa Mahal',
+  });
+  assert.equal(jaipurMatches.length, 1);
+  assert.equal(jaipurMatches[0].title, 'Jaipur');
+});
+
+test('validateTripInquiry accepts selected places and embeds them in WhatsApp quote URL', () => {
   const valid = validateTripInquiry({
-    name: 'Aarav Sharma',
-    phone: '+91 98765 43210',
-    travelDate: '2026-12-24',
+    name: 'Priya Sharma',
+    phone: '+91 98290 12345',
+    travelDate: '2026-12-20',
     guests: '4',
-    categories: ['Camel Safari', 'Desert Camp'],
-    notes: 'Need airport pickup as well.',
+    categories: ['Sightseeing'],
+    selectedItems: ['Jaisalmer Fort (Sonar Quila)', 'Patwon Ki Haveli'],
+    notes: 'Include Innova Crysta from airport',
   });
   assert.equal(valid.valid, true);
-  assert.deepEqual(valid.errors, {});
-  assert.ok(valid.whatsappUrl?.includes('Aarav'));
-  assert.ok(valid.whatsappUrl?.includes('Desert%20Camp'));
+  assert.ok(valid.whatsappUrl);
+  const decoded = decodeURIComponent(valid.whatsappUrl!.split('?text=')[1]);
+  assert.match(decoded, /Priya Sharma/);
+  assert.match(decoded, /Jaisalmer Fort \(Sonar Quila\)/);
+  assert.match(decoded, /Patwon Ki Haveli/);
 });

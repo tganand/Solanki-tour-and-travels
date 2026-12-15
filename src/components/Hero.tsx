@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
-import { ArrowDownRight, PhoneCall } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, PhoneCall } from 'lucide-react';
 import { BUSINESS_INFO, IMAGES, type CategoryId } from '../data/services';
 import { buildPhoneUrl } from '../utils/booking';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroProps {
   ready: boolean;
-  onSelectCategory: (categoryId: CategoryId) => void;
+  onOpenCategory: (categoryId: CategoryId) => void;
 }
 
 const QUICK_HIGHLIGHTS: { label: string; detail: string; categoryId: CategoryId }[] = [
@@ -32,13 +32,7 @@ const QUICK_HIGHLIGHTS: { label: string; detail: string; categoryId: CategoryId 
   },
 ];
 
-export function Hero({ ready, onSelectCategory }: HeroProps) {
-  const handleQuickJump = (categoryId: CategoryId) => {
-    onSelectCategory(categoryId);
-    const el = document.getElementById('services');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export function Hero({ ready, onOpenCategory }: HeroProps) {
   return (
     <section id="top" className="pt-6 pb-10 sm:pt-8 sm:pb-14">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -124,13 +118,13 @@ export function Hero({ ready, onSelectCategory }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Full-width 4-column Soft UI Quick-Access Strip below the hero */}
+        {/* Full-width 4-column Soft UI Quick-Access Strip opening dedicated Category Pages */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {QUICK_HIGHLIGHTS.map((item, idx) => (
             <motion.button
               key={item.label}
               type="button"
-              onClick={() => handleQuickJump(item.categoryId)}
+              onClick={() => onOpenCategory(item.categoryId)}
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{
@@ -146,8 +140,8 @@ export function Hero({ ready, onSelectCategory }: HeroProps) {
                 </p>
                 <p className="mt-0.5 text-xs text-[#6B5F52] truncate">{item.detail}</p>
               </div>
-              <ArrowDownRight
-                className="w-4 h-4 text-[#A56A14] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              <ArrowUpRight
+                className="w-4 h-4 text-[#A56A14] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </motion.button>

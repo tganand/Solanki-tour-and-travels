@@ -18,10 +18,27 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     background-color: var(--color-sand-canvas);
     color: var(--color-ink-primary);
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   h1, h2, h3, .font-display {
@@ -74,7 +91,6 @@
     0 1px 3px rgba(64, 48, 28, 0.06);
 }
 
-/* Hide scrollbars cleanly for horizontal category rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

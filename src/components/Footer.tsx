@@ -3,16 +3,11 @@ import { BUSINESS_INFO, CATEGORIES, type CategoryId } from '../data/services';
 import { buildPhoneUrl, buildWhatsAppUrl } from '../utils/booking';
 
 interface FooterProps {
-  onSelectCategory: (categoryId: CategoryId) => void;
+  onOpenCategory: (categoryId: CategoryId) => void;
+  onNavigateHome: () => void;
 }
 
-export function Footer({ onSelectCategory }: FooterProps) {
-  const handleJumpCategory = (categoryId: CategoryId) => {
-    onSelectCategory(categoryId);
-    const el = document.getElementById('services');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export function Footer({ onOpenCategory, onNavigateHome }: FooterProps) {
   return (
     <footer className="mt-10 border-t border-[#E5DDD0] bg-[#EFE9DF]/70">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
@@ -21,6 +16,10 @@ export function Footer({ onSelectCategory }: FooterProps) {
           <div className="md:col-span-5">
             <a
               href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome();
+              }}
               className="font-display text-2xl font-semibold tracking-tight text-[#1E1A16]"
             >
               {BUSINESS_INFO.name}
@@ -41,7 +40,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                 <button
                   key={category.id}
                   type="button"
-                  onClick={() => handleJumpCategory(category.id)}
+                  onClick={() => onOpenCategory(category.id)}
                   className="text-left hover:text-[#1E1A16] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {category.name}

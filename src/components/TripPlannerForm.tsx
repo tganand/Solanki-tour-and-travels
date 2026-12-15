@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, MessageCircle, PhoneCall } from 'lucide-react';
+import { CheckCircle2, MapPin, MessageCircle, PhoneCall, X } from 'lucide-react';
 import { BUSINESS_INFO, CATEGORIES } from '../data/services';
 import {
   buildPhoneUrl,
@@ -7,13 +7,23 @@ import {
   type TripInquiryValidationResult,
 } from '../utils/booking';
 
-export function TripPlannerForm() {
+interface TripPlannerFormProps {
+  selectedTripItems: string[];
+  onRemoveTripItem: (title: string) => void;
+  onClearTripItems: () => void;
+}
+
+export function TripPlannerForm({
+  selectedTripItems,
+  onRemoveTripItem,
+  onClearTripItems,
+}: TripPlannerFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [travelDate, setTravelDate] = useState('');
   const [guests, setGuests] = useState('2');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
-    'Camel Safari',
+    'Sightseeing',
     'Desert Camp',
   ]);
   const [notes, setNotes] = useState('');
@@ -37,6 +47,7 @@ export function TripPlannerForm() {
       travelDate,
       guests,
       categories: selectedCategories,
+      selectedItems: selectedTripItems,
       notes,
     });
 
@@ -55,7 +66,7 @@ export function TripPlannerForm() {
     setPhone('');
     setTravelDate('');
     setGuests('2');
-    setSelectedCategories(['Camel Safari', 'Desert Camp']);
+    setSelectedCategories(['Sightseeing', 'Desert Camp']);
     setNotes('');
     setErrors({});
     setSubmittedWhatsappUrl(null);
@@ -68,14 +79,14 @@ export function TripPlannerForm() {
           {/* Left Guidance & Direct Desk Details */}
           <div className="lg:col-span-5">
             <p className="text-xs font-medium text-[#8E5B13] tracking-wide mb-2">
-              Custom Jaisalmer Itinerary
+              Custom Jaisalmer &amp; Rajasthan Itinerary
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#1E1A16] tracking-tight [text-wrap:balance]">
               Tell us your dates and we will craft your desert plan.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#5C5247] leading-relaxed">
-              Combine any of our 8 service divisions — camel safari, luxury desert camp, haveli
-              stay, Longewala cab, or destination event — into a single honest quote.
+              Combine any Jaisalmer landmarks, desert camps, Pan-Rajasthan cities, or chauffeur-driven
+              vehicles into one transparent local quote from Shekhawat Tours and Travels.
             </p>
 
             <div className="mt-8 pt-6 border-t border-[#ECE4D8] space-y-4 text-sm text-[#5C5247]">
@@ -123,10 +134,25 @@ export function TripPlannerForm() {
                 </h3>
                 <p className="mt-2 text-sm text-[#5C5247] leading-relaxed">
                   We have prepared your custom itinerary inquiry for{' '}
-                  <span className="font-semibold text-[#1E1A16]">{guests} travelers</span> covering{' '}
-                  <span className="font-semibold text-[#1E1A16]">
-                    {selectedCategories.join(', ')}
-                  </span>
+                  <span className="font-semibold text-[#1E1A16]">{guests} travelers</span>
+                  {selectedCategories.length > 0 && (
+                    <>
+                      {' '}
+                      covering{' '}
+                      <span className="font-semibold text-[#1E1A16]">
+                        {selectedCategories.join(', ')}
+                      </span>
+                    </>
+                  )}
+                  {selectedTripItems.length > 0 && (
+                    <>
+                      {' '}
+                      including{' '}
+                      <span className="font-semibold text-[#1E1A16]">
+                        {selectedTripItems.join(', ')}
+                      </span>
+                    </>
+                  )}
                   . Tap below to send it directly to Shekhawat Tours and Travels on WhatsApp for an
                   immediate rate card, or call our desk now.
                 </p>
@@ -136,6 +162,7 @@ export function TripPlannerForm() {
                     href={submittedWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-testid="submitted-whatsapp-link"
                     className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl shadow-sm transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
@@ -161,6 +188,48 @@ export function TripPlannerForm() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {/* Places & Experiences Added via "Include in Trip" */}
+                {selectedTripItems.length > 0 && (
+                  <div
+                    data-testid="selected-trip-items-box"
+                    className="rounded-2xl bg-[#F4EFE5] p-4 border border-[#E5D7BF]"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <p className="text-xs font-semibold text-[#8E5B13] inline-flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>
+                          Included in Your Trip ({selectedTripItems.length})
+                        </span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onClearTripItems}
+                        className="text-xs font-medium text-[#7C7165] hover:text-[#1E1A16] underline underline-offset-2 cursor-pointer"
+                      >
+                        Clear all
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedTripItems.map((title) => (
+                        <span
+                          key={title}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FDFBF7] text-xs font-medium text-[#1E1A16] shadow-xs"
+                        >
+                          <span>{title}</span>
+                          <button
+                            type="button"
+                            onClick={() => onRemoveTripItem(title)}
+                            aria-label={`Remove ${title} from trip plan`}
+                            className="text-[#7C7165] hover:text-[#B91C1C] transition-colors cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label

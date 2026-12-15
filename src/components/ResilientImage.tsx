@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Compass } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -7,6 +7,7 @@ interface ResilientImageProps {
   className?: string;
   loading?: 'eager' | 'lazy';
   fallbackTitle?: string;
+  fallbackSrc?: string;
 }
 
 export function ResilientImage({
@@ -15,10 +16,25 @@ export function ResilientImage({
   className = '',
   loading = 'lazy',
   fallbackTitle,
+  fallbackSrc,
 }: ResilientImageProps) {
+  const [currentSrc, setCurrentSrc] = useState(src);
   const [failed, setFailed] = useState(false);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setCurrentSrc(src);
+    setFailed(false);
+  }, [src]);
+
+  const handleError = () => {
+    if (fallbackSrc && currentSrc !== fallbackSrc) {
+      setCurrentSrc(fallbackSrc);
+      return;
+    }
+    setFailed(true);
+  };
+
+  if (failed || !currentSrc) {
     return (
       <div
         role="img"
@@ -35,11 +51,11 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
     />
   );
