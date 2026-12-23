@@ -4,23 +4,33 @@ import { TESTIMONIALS } from '../data/services';
 const PILLARS = [
   {
     number: '01.',
-    title: 'Born and operated in Jaisalmer',
-    copy: 'Our travel desk sits near Sonar Quila’s First Gate. You speak directly with local coordinators who personally know every camp host, cameleer, and highway driver.',
+    title: 'Zero-Commission Honest Touring',
+    copy: 'Unlike ordinary operators, we never force commission-based shops or tourist traps. You explore authentic Jaisalmer heritage, handicrafts, and food at your own free will.',
   },
   {
     number: '02.',
-    title: 'Direct rates without broker markups',
-    copy: 'Whether you book a sunset camel ride, a carved sandstone haveli, or an Innova Crysta to Jodhpur, tariffs are shared clearly on WhatsApp before your journey begins.',
+    title: 'English-Speaking Storyteller Chauffeurs',
+    copy: 'Our uniformed, verified local drivers speak fluent English & Hindi, know every hidden photo spot, and ensure complete safety for solo women and international guests.',
   },
   {
     number: '03.',
-    title: 'Calm, non-crowded desert routes',
-    copy: 'We prioritize quiet Khuri and deep Sam ridges over noisy roadside stops so your sunset, campfire dinner, and starry night feel genuinely serene.',
+    title: 'In-Car Royal Comfort Kit',
+    copy: 'Every vehicle is sanitized daily and stocked with complimentary chilled mineral water, wet tissues, mobile charging ports, first-aid kit, and on-demand portable Wi-Fi.',
   },
   {
     number: '04.',
-    title: '24/7 WhatsApp & phone support',
-    copy: 'Delayed train at 5 AM or last-minute fort guide request? One message or phone call reaches a real Shekhawat team member on the ground in Jaisalmer.',
+    title: 'Private Non-Touristy Desert Access',
+    copy: 'Skip noisy commercial crowds. We arrange private sunset camel safaris, serene untouched dunes, authentic Rajasthani folk evenings, and handpicked boutique havelis.',
+  },
+  {
+    number: '05.',
+    title: 'VIP Airport & Railway Placard Pickup',
+    copy: 'Our representative welcomes you right at the arrival gate with your name placard, luggage assistance, and traditional Rajasthani welcome — zero waiting, zero stress.',
+  },
+  {
+    number: '06.',
+    title: '24/7 Direct Owner Support',
+    copy: 'Direct personal assistance on +91 63679 31284 throughout your journey. Need a restaurant tip, border permit help, or route adjustment? We are always one call away.',
   },
 ];
 

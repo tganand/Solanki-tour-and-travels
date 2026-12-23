@@ -153,8 +153,8 @@ export function TripPlannerForm({
                       </span>
                     </>
                   )}
-                  . Tap below to send it directly to Shekhawat Tours and Travels on WhatsApp for an
-                  immediate rate card, or call our desk now.
+                  . Tap below to send it directly to Shekhawat Tours and Travels on WhatsApp for
+                  immediate itinerary details, or call our desk now.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">

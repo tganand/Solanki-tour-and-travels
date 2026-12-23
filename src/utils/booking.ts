@@ -48,7 +48,7 @@ export function buildWhatsAppUrl(params: WhatsAppMessageParams = {}): string {
     parts.push(params.customNote.trim());
   }
 
-  parts.push('Please share availability and best rates.');
+  parts.push('Please share availability and itinerary details.');
 
   const text = encodeURIComponent(parts.join(' '));
   return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${text}`;
